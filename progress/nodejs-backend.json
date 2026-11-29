@@ -1382,6 +1382,17 @@
             "sure": true,
             "day": "2026-11-29",
             "time": 1795933845374
+        },
+        {
+            "questionId": "q4",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "apply",
+            "choice": 3,
+            "correct": false,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795933914740
         }
     ],
     "concepts": {
@@ -1422,8 +1433,7 @@
             "lastPromoted": "2026-11-16"
         },
         "node-runtime": {
-            "box": 2,
-            "nextReview": "2026-12-01",
+            "nextReview": "2026-11-29",
             "mastered": true,
             "lastPromoted": "2026-11-29"
         }
@@ -1522,9 +1532,6 @@
         "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
         "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
         "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
-        "2026-11-05: listen YES_NO: 'לא' -> YesNo",
-        "2026-11-05: listen YES_NO: 'לא' -> YesNo",
-        "2026-11-05: listen YES_NO: 'לא' -> YesNo",
         "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
@@ -1573,6 +1580,7 @@
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen ANSWER: 'משטרה לפניך ארבע' -> Answer",
+        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer"
     ],
     "schedulerVersion": 2,
