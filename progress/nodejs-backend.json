@@ -1393,6 +1393,17 @@
             "sure": true,
             "day": "2026-11-29",
             "time": 1795933914740
+        },
+        {
+            "questionId": "q1",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795933993862
         }
     ],
     "concepts": {
@@ -1433,7 +1444,8 @@
             "lastPromoted": "2026-11-16"
         },
         "node-runtime": {
-            "nextReview": "2026-11-29",
+            "box": 1,
+            "nextReview": "2026-11-30",
             "mastered": true,
             "lastPromoted": "2026-11-29"
         }
@@ -1525,14 +1537,16 @@
             "transcript": "שומרים את המצב ברדיס או באיזה שהוא שרת שהוא חיצוני שהוא שומר את כל המצבים של השרתים האחרים בשביל שאחרי זה שאם קורה איזה משהו הוא יוכל להעלות אותם מהמקום האחרון שהם היו והוא יוכל לנהל אותם כמו שצריך לגבי השאלה השניה שלך אני לא זוכר אני לא זוכר מה שאלת זה לא שאני לא יודע מה לענות אז זהו",
             "day": "2026-11-16",
             "time": 1794810553098
+        },
+        {
+            "questionId": "q5",
+            "unitId": "u07-node-runtime",
+            "transcript": "אני לא באמת זוכר אני זוכר ש-vh היה אחראי על על זה שהטרד ימתין כאילו לא באמת ימתין פשוט ידע איך לעבור לבקשות בכל מקרה אני צריך חזרה עוד פעם על הדבר הזה כי זה זה היה מזמן שעברנו על זה",
+            "day": "2026-11-29",
+            "time": 1795934064556
         }
     ],
     "diagnostics": [
-        "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
-        "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
-        "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
-        "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
-        "2026-11-05: listen ANSWER: 'תשובה ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen YES_NO: 'לא' -> YesNo",
@@ -1581,7 +1595,10 @@
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen ANSWER: 'משטרה לפניך ארבע' -> Answer",
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer"
+        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
+        "2026-11-29: listen YES_NO: 'לא' -> YesNo",
+        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
+        "2026-11-29: explain: 181 chars, ended by סיימתי"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
