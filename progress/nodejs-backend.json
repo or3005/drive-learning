@@ -1404,6 +1404,28 @@
             "sure": true,
             "day": "2026-11-29",
             "time": 1795933993862
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u02-request-journey",
+            "concept": "request-journey",
+            "level": "recognize",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795934351302
+        },
+        {
+            "questionId": "q4",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795934412001
         }
     ],
     "concepts": {
@@ -1458,7 +1480,8 @@
         "u05-status-codes",
         "u06-statelessness",
         "r1-review-foundations",
-        "r2-review-http"
+        "r2-review-http",
+        "u07-node-runtime"
     ],
     "explainAnswers": [
         {
@@ -1614,7 +1637,9 @@
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-29: explain: 181 chars, ended by סיימתי",
         "2026-11-29: explain: 425 chars, ended by סיימתי",
-        "2026-11-29: explain: 389 chars, ended by סיימתי"
+        "2026-11-29: explain: 389 chars, ended by סיימתי",
+        "2026-11-29: listen ANSWER: 'ארבע' -> Answer",
+        "2026-11-29: listen ANSWER: 'אחד' -> Answer"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
@@ -1630,10 +1655,5 @@
         "fb-2026-11-16-u04-http-methods-q10-1794809615176",
         "fb-2026-11-16-u05-status-codes-q10-1794810125064",
         "fb-2026-11-16-u06-statelessness-q11-1794810553098"
-    ],
-    "bookmark": {
-        "unitId": "u07-node-runtime",
-        "part": "retell",
-        "sentence": 13
-    }
+    ]
 }
