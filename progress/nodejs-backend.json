@@ -1426,6 +1426,72 @@
             "sure": true,
             "day": "2026-11-29",
             "time": 1795934412001
+        },
+        {
+            "questionId": "r3",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795934514023
+        },
+        {
+            "questionId": "c-workers",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795934701667
+        },
+        {
+            "questionId": "c-pool",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "check",
+            "choice": 2,
+            "correct": false,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795934914616
+        },
+        {
+            "questionId": "c-memory",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795935125721
+        },
+        {
+            "questionId": "c-crash",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795935334880
+        },
+        {
+            "questionId": "q1",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-11-29",
+            "time": 1795935475190
         }
     ],
     "concepts": {
@@ -1469,6 +1535,11 @@
             "box": 1,
             "nextReview": "2026-11-30",
             "mastered": true,
+            "lastPromoted": "2026-11-29"
+        },
+        "node-limits": {
+            "box": 1,
+            "nextReview": "2026-11-30",
             "lastPromoted": "2026-11-29"
         }
     },
@@ -1594,7 +1665,6 @@
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-16: explain: 221 chars, ended by סיימתי",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
@@ -1639,6 +1709,13 @@
         "2026-11-29: explain: 425 chars, ended by סיימתי",
         "2026-11-29: explain: 389 chars, ended by סיימתי",
         "2026-11-29: listen ANSWER: 'ארבע' -> Answer",
+        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
+        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
+        "2026-11-29: listen ANSWER: 'שתיים' -> Answer",
+        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
+        "2026-11-29: listen YES_NO: 'לא' -> YesNo",
+        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
+        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen ANSWER: 'אחד' -> Answer"
     ],
     "schedulerVersion": 2,
@@ -1655,5 +1732,10 @@
         "fb-2026-11-16-u04-http-methods-q10-1794809615176",
         "fb-2026-11-16-u05-status-codes-q10-1794810125064",
         "fb-2026-11-16-u06-statelessness-q11-1794810553098"
-    ]
+    ],
+    "bookmark": {
+        "unitId": "u07b-node-limits",
+        "part": "retell",
+        "sentence": 13
+    }
 }
