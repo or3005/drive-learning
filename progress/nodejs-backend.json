@@ -1548,6 +1548,50 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797140476996
+        },
+        {
+            "questionId": "q2",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797140726730
+        },
+        {
+            "questionId": "q3",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 3,
+            "correct": false,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797140799473
+        },
+        {
+            "questionId": "q1",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797140875931
+        },
+        {
+            "questionId": "q4",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797140936389
         }
     ],
     "concepts": {
@@ -1595,8 +1639,9 @@
         },
         "node-limits": {
             "box": 1,
-            "nextReview": "2026-11-30",
-            "lastPromoted": "2026-11-29"
+            "nextReview": "2026-12-14",
+            "mastered": true,
+            "lastPromoted": "2026-12-13"
         }
     },
     "completedUnits": [
@@ -1708,12 +1753,18 @@
             "transcript": "כאשר אנחנו רוצים לקרוא קטע זיכרון או לעשות כתיבה וקריאה על אותו פיין אנחנו רוצים שהטרנד לא יכנס לדדלוק לכן אנחנו בדרך כלל נעשה read file recing כשאנחנו רוצים שהוא יסיים לוודא שהוא יסיים את כל הפעולה שרצינו במכה ולא יוכל לעצור כמו שאנחנו עושים עם כל שאר הקלט פלט אנחנו לא רוצים שהוא יעצור וילך לעשות בקשה אחרת אנחנו רוצים שהוא יסיים את כל הבקשה הזאתי הטרייד היחיד של הנו js עם הלב יו וי זהו",
             "day": "2026-11-29",
             "time": 1795934265631
+        },
+        {
+            "questionId": "q5",
+            "unitId": "u07b-node-limits",
+            "transcript": "רדפול זה וורקרפולס של הווקר טולס של נוט שזה בעצם סוג של כמות מסוימת של חוטים שיכולים להריץ כל מיני חישובים שככה שהתהליך הראשי של נוד לא יתפס על כל מיני חישובים כבדים אנחנו יכולים לגרום לטרנד קטן לרוץ ואז ככה הטרייד הראשי משוחרר לעשות כל מיני בקשות אחרות לגבי הדבר השני שאמרת אני לא אני לא זוכר מה שאלת אתה כל פעם שואל אותי שתי דברים במקביל ואז אני זוכר לענות על אחד ועל השני אני לא זוכר כי זה שני דברים תמיד גדולים אתה שואל אותי תשאל אותי על נושא אחד כל פעם זהו",
+            "day": "2026-12-13",
+            "time": 1797141033063
         }
     ],
     "diagnostics": [
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen YES_NO: 'לא' -> YesNo",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
@@ -1729,13 +1780,11 @@
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen YES_NO: 'לא' -> YesNo",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-16: explain: 456 chars, ended by סיימתי",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
@@ -1778,7 +1827,15 @@
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
         "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
         "2026-12-13: listen YES_NO: 'לא' -> YesNo",
-        "2026-12-13: listen ANSWER: 'ארבע' -> Answer"
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: microphone: אין חיבור לרשת (קוד 2)",
+        "2026-12-13: listen ANSWER: nothing (code 2)",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen YES_NO: 'לא' -> YesNo",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
+        "2026-12-13: explain: 461 chars, ended by סיימתי"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
