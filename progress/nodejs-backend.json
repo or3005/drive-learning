@@ -1736,6 +1736,72 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797143015295
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "recognize",
+            "choice": 4,
+            "correct": false,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797143629810
+        },
+        {
+            "questionId": "q2",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797143841336
+        },
+        {
+            "questionId": "r3",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797143900284
+        },
+        {
+            "questionId": "r2",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797143946820
+        },
+        {
+            "questionId": "q4",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144006985
+        },
+        {
+            "questionId": "q2",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144062855
         }
     ],
     "concepts": {
@@ -1803,7 +1869,8 @@
         "r1-review-foundations",
         "r2-review-http",
         "u07-node-runtime",
-        "u07b-node-limits"
+        "u07b-node-limits",
+        "u08-event-loop"
     ],
     "explainAnswers": [
         {
@@ -1945,6 +2012,13 @@
             "transcript": "שישה קילומטרים אל 20 תל אביב יפו כפר סבא יכול להיות ככה שני שני בקשות שמורידות איזה קאונטר לצורך העניין ומחכות בוויז לכן אנחנו לא יודעים איזה טרייד ירוץ קודם ואז יש להם רסקונישן מי שתופס ראשון לכן אנחנו כל פעם צריכים לעשות פעולות אטומיות כלומר אם אנחנו מעדכנים ובודקים אז אנחנו עושים את זה ביחד בודקים מעדכנים ואז עושים טאווייט לא עושים ואחרי זה בודקים או מתקינים זהו",
             "day": "2026-12-13",
             "time": 1797143355202
+        },
+        {
+            "questionId": "q5",
+            "unitId": "u07-node-runtime",
+            "transcript": "‏no js בנוי מלב uv8 מנגנונים שעוזרים לנו להתנהל מול השרת כאשר לב יובי זה בעצם הידיים שעושות את הפעולות עצמם מול השרת ו-vh הוא יותר כמו ארכיטקט מנהל יודע לנהל ולהגיד מה ולאן ללכת נו js בנוי על javascript זה שפת תכנות javascript זהו",
+            "day": "2026-12-13",
+            "time": 1797144141965
         }
     ],
     "diagnostics": [
@@ -1956,13 +2030,8 @@
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-29: listen YES_NO: 'לא' -> YesNo",
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: explain: 181 chars, ended by סיימתי",
-        "2026-11-29: explain: 425 chars, ended by סיימתי",
-        "2026-11-29: explain: 389 chars, ended by סיימתי",
-        "2026-11-29: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-11-29: listen YES_NO: 'לא' -> YesNo",
         "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
@@ -2003,14 +2072,24 @@
         "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
         "2026-12-13: explain: 525 chars, ended by סיימתי",
         "2026-12-13: explain: 768 chars, ended by סיימתי",
-        "2026-12-13: explain: 367 chars, ended by סיימתי"
+        "2026-12-13: explain: 367 chars, ended by סיימתי",
+        "2026-12-13: listen ANSWER: 'חזור שנית חזור שנית' -> not understood",
+        "2026-12-13: listen ANSWER: 'חזור שנית שלסדר כי הבית' -> Answer",
+        "2026-12-13: listen YES_NO: 'כן' -> YesNo",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: explain: 230 chars, ended by סיימתי"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
         "r1-review-foundations/u03-http-anatomy",
         "r2-review-http/u04-http-methods",
         "r2-review-http/u05-status-codes",
-        "r2-review-http/u06-statelessness"
+        "r2-review-http/u06-statelessness",
+        "r3-review-runtime/u07-node-runtime"
     ],
     "heardFeedback": [
         "fb-2026-11-05-u01-backend-role-q10",
@@ -2024,8 +2103,8 @@
         "fb-2026-11-29-u07-node-runtime-q7-1795934265631"
     ],
     "bookmark": {
-        "unitId": "u08-event-loop",
-        "part": "retell",
-        "sentence": 19
+        "unitId": "r3-review-runtime",
+        "part": "s1",
+        "sentence": 4
     }
 }
