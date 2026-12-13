@@ -1868,6 +1868,61 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797144559850
+        },
+        {
+            "questionId": "q2",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144736436
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "recognize",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144787369
+        },
+        {
+            "questionId": "r2",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144838026
+        },
+        {
+            "questionId": "r3",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144896738
+        },
+        {
+            "questionId": "q1",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144948825
         }
     ],
     "concepts": {
@@ -2092,6 +2147,13 @@
             "transcript": "אני לא שמעתי את השאלה שלך כי אתה דיברת תוך כדי הוויז אני לא יודע למה זה קורה לך אני ביקשת שזה לא יקרה אז זהו אני לא יודע לענות אני לא יודע מה שאלת ואתה לא נותן לי אפשרות לחזור על על מה השאלה",
             "day": "2026-12-13",
             "time": 1797144608805
+        },
+        {
+            "questionId": "q6",
+            "unitId": "u08-event-loop",
+            "transcript": "שפונקציה מגיעה להוויט היא יוצרת היא משחררת את החוט שיתפנה למשימות אחרות כלומר זה נרשם בטבלה של האיוונט לופ כיוז קולבק כלומר הפונקציה שלפני שרשומה בהוויט היא תתבצע עד שהיא תסתיים כלומר יש לזה מונח אני לא זוכר חומרים ואז זה כאילו פעולה שפועלת פעם אחת לכן זה עוצר משחרר את הטרד לפעולות אחרות לכן אם אנחנו עושים טיימר של שניה לצורך העניין זה לא בטוח יש שניה כי יכול להיות שהטרייד יש בו פעולות אחרות שצריכות להתבצע קודם לכן טיימר של שניה עבור איזה לא יודע קונסולוג אז הלוג הזה לא בטוח שהוא יעבור אחרי שניה כי יכול להיות שיש לו פעולות לפניו בתור ועוד פעולות ועוד פעולות שחייבות להסתיים כי הם פועלות במכה אחת אז לכן שאנחנו רושמים שהוא יעבוד אחרי שניה זה לא באמת בטוח אחרי שניה זה יכול להיות גם לא יודע שניה וחצי",
+            "day": "2026-12-13",
+            "time": 1797145074483
         }
     ],
     "diagnostics": [
@@ -2146,7 +2208,12 @@
         "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
         "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
-        "2026-12-13: explain: 190 chars, ended by סיימתי"
+        "2026-12-13: explain: 190 chars, ended by סיימתי",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: explain: 704 chars, ended by סיימתי"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
