@@ -1802,6 +1802,72 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797144062855
+        },
+        {
+            "questionId": "r2",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144241524
+        },
+        {
+            "questionId": "q2",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144303789
+        },
+        {
+            "questionId": "q3",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 3,
+            "correct": false,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144382877
+        },
+        {
+            "questionId": "r3",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144458236
+        },
+        {
+            "questionId": "r3",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "why",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144507976
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797144559850
         }
     ],
     "concepts": {
@@ -2019,24 +2085,16 @@
             "transcript": "‏no js בנוי מלב uv8 מנגנונים שעוזרים לנו להתנהל מול השרת כאשר לב יובי זה בעצם הידיים שעושות את הפעולות עצמם מול השרת ו-vh הוא יותר כמו ארכיטקט מנהל יודע לנהל ולהגיד מה ולאן ללכת נו js בנוי על javascript זה שפת תכנות javascript זהו",
             "day": "2026-12-13",
             "time": 1797144141965
+        },
+        {
+            "questionId": "q7",
+            "unitId": "u07b-node-limits",
+            "transcript": "אני לא שמעתי את השאלה שלך כי אתה דיברת תוך כדי הוויז אני לא יודע למה זה קורה לך אני ביקשת שזה לא יקרה אז זהו אני לא יודע לענות אני לא יודע מה שאלת ואתה לא נותן לי אפשרות לחזור על על מה השאלה",
+            "day": "2026-12-13",
+            "time": 1797144608805
         }
     ],
     "diagnostics": [
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen YES_NO: 'לא' -> YesNo",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen YES_NO: 'לא' -> YesNo",
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen YES_NO: 'לא' -> YesNo",
-        "2026-11-29: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-29: listen ANSWER: 'אחד' -> Answer",
         "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
         "2026-12-13: listen YES_NO: 'לא' -> YesNo",
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
@@ -2081,7 +2139,14 @@
         "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
         "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
-        "2026-12-13: explain: 230 chars, ended by סיימתי"
+        "2026-12-13: explain: 230 chars, ended by סיימתי",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'אחת' -> Answer",
+        "2026-12-13: listen YES_NO: 'לא' -> YesNo",
+        "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: explain: 190 chars, ended by סיימתי"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
@@ -2089,7 +2154,8 @@
         "r2-review-http/u04-http-methods",
         "r2-review-http/u05-status-codes",
         "r2-review-http/u06-statelessness",
-        "r3-review-runtime/u07-node-runtime"
+        "r3-review-runtime/u07-node-runtime",
+        "r3-review-runtime/u07b-node-limits"
     ],
     "heardFeedback": [
         "fb-2026-11-05-u01-backend-role-q10",
