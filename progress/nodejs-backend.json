@@ -1592,6 +1592,50 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797140936389
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "recognize",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141320969
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u06-statelessness",
+            "concept": "statelessness",
+            "level": "recognize",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141368443
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 3,
+            "correct": false,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141451420
+        },
+        {
+            "questionId": "r2",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141529097
         }
     ],
     "concepts": {
@@ -1805,7 +1849,6 @@
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-16: explain: 285 chars, ended by סיימתי",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
@@ -1852,7 +1895,12 @@
         "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
         "2026-12-13: explain: 461 chars, ended by סיימתי",
         "2026-12-13: explain: 494 chars, ended by סיימתי",
-        "2026-12-13: explain: 448 chars, ended by סיימתי"
+        "2026-12-13: explain: 448 chars, ended by סיימתי",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'אחד' -> Answer",
+        "2026-12-13: listen YES_NO: 'לא' -> YesNo",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
@@ -1871,5 +1919,10 @@
         "fb-2026-11-29-u07-node-runtime-q5-1795934064556",
         "fb-2026-11-29-u07-node-runtime-q6-1795934168521",
         "fb-2026-11-29-u07-node-runtime-q7-1795934265631"
-    ]
+    ],
+    "bookmark": {
+        "unitId": "u08-event-loop",
+        "part": "s1",
+        "sentence": 7
+    }
 }
