@@ -1636,6 +1636,39 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797141529097
+        },
+        {
+            "questionId": "c-loop",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141745333
+        },
+        {
+            "questionId": "c-await",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797141905939
+        },
+        {
+            "questionId": "c-timer",
+            "unitId": "u08-event-loop",
+            "concept": "event-loop",
+            "level": "check",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797142092807
         }
     ],
     "concepts": {
@@ -1823,22 +1856,15 @@
     ],
     "diagnostics": [
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
@@ -1846,13 +1872,10 @@
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'אחד' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
-        "2026-11-16: listen ANSWER: 'ארבע' -> Answer",
         "2026-11-16: listen ANSWER: 'שלוש' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
         "2026-11-16: listen ANSWER: 'שתיים' -> Answer",
@@ -1900,7 +1923,10 @@
         "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
         "2026-12-13: listen YES_NO: 'לא' -> YesNo",
-        "2026-12-13: listen ANSWER: 'ארבע' -> Answer"
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
@@ -1922,7 +1948,7 @@
     ],
     "bookmark": {
         "unitId": "u08-event-loop",
-        "part": "s1",
-        "sentence": 7
+        "part": "s3",
+        "sentence": 19
     }
 }
