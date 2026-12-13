@@ -30,6 +30,8 @@ sealed interface Step {
         val question: Question,
         val repeatOk: Boolean = false,
         val order: List<Int> = question.options.indices.toList(),
+        /** A second chance at a question that went wrong (or unsure) earlier on this drive. */
+        val retry: Boolean = false,
     ) : Step {
         val displayedOptions: List<String> get() = order.map { question.options[it].text }
     }
@@ -50,7 +52,7 @@ sealed interface Step {
      * The engine expands these itself; the player never gets one from [LessonEngine.advance].
      */
     data class Plan(override val unitId: String, val kind: Kind, val covered: String? = null) : Step {
-        enum class Kind { WARM_UP, REVIEW_BLOCK, REVIEW_BLOCK_DONE, REVIEW_SUMMARY, FEEDBACK_HEARD }
+        enum class Kind { WARM_UP, REVIEW, REVIEW_BLOCK, REVIEW_BLOCK_DONE, REVIEW_SUMMARY, FEEDBACK_HEARD }
     }
     data object End : Step {
         override val unitId: String? = null
@@ -127,7 +129,7 @@ class LessonEngine(
             when {
                 next is Step.UnitDone -> completeUnit(next.unitId)
                 next is Step.Plan -> queue.addAll(0, expand(next))
-                next is Step.Ask && !next.repeatOk && key(next.unitId, next.question) in asked -> Unit // asked earlier as a follow-up
+                next is Step.Ask && isRepeat(next) -> Unit
                 else -> {
                     if (next is Step.Ask) asked += key(next.unitId, next.question)
                     current = next
@@ -314,7 +316,8 @@ class LessonEngine(
     /** Plays [steps] now. Afterwards, a question is asked again; a lesson segment continues. */
     fun insertNow(steps: List<Step>, resumeCurrent: Boolean) {
         if (steps.isEmpty()) return
-        if (resumeCurrent || current !is Step.Say) queue.addFirst(current)
+        // The interrupted question comes back after a hint or an explanation: it isn't a repeat.
+        if (resumeCurrent || current !is Step.Say) queue.addFirst((current as? Step.Ask)?.copy(repeatOk = true) ?: current)
         queue.addAll(0, steps)
         advance()
     }
@@ -386,7 +389,7 @@ class LessonEngine(
             queue += Step.Say("לפני שממשיכים, חזרה קצרה על דברים מנסיעות קודמות.")
             review.forEach { (unitId, q) ->
                 reviewedThisDrive += q.concept
-                queue += ask(unitId, q, repeatOk = true)
+                queue += ask(unitId, q)
             }
         }
         val remaining = units.filter { it.id !in progress.completedUnits }
@@ -397,7 +400,7 @@ class LessonEngine(
             )
             return
         }
-        remaining.forEach { if (it.isReview) addReview(it) else addUnit(it) }
+        remaining.forEach { if (it.isReview) queue += Step.Plan(it.id, Step.Plan.Kind.REVIEW) else addUnit(it) }
         queue += Step.Say("זה הכול לבינתיים. כל הכבוד על ההתמדה.")
     }
 
@@ -414,7 +417,8 @@ class LessonEngine(
                 unit.id, label = "המשך",
             )
             if (unit.recap.isNotBlank()) queue += Step.Say(unit.recap, unit.id, label = "תזכורת")
-            unit.questions.filter { it.id !in solid }.forEach { queue += ask(unit.id, it) }
+            val explained = progress.explainAnswers.filter { it.unitId == unit.id }.map { it.questionId }.toSet()
+            unit.questions.filter { it.id !in solid && it.id !in explained }.forEach { queue += ask(unit.id, it) }
             queue += Step.UnitDone(unit.id)
             return
         }
@@ -470,6 +474,9 @@ class LessonEngine(
     }
 
     /** A segment, then its check question if it has one. */
+    private fun segmentWithCheck(unit: LearningUnit, index: Int): List<Step> =
+        listOfNotNull(segmentStep(unit, index), checkFor(unit, index)?.let { ask(unit.id, it) })
+
     private fun addSegment(unit: LearningUnit, index: Int) {
         queue += segmentStep(unit, index)
         checkFor(unit, index)?.let { queue += ask(unit.id, it) }
@@ -486,11 +493,31 @@ class LessonEngine(
      * then for each covered lesson a reminder and several questions, and a summary of what to
      * strengthen. The questions are chosen when each block is reached, weakest first.
      */
-    private fun addReview(unit: LearningUnit) {
+    /**
+     * A review right after the lessons it covers would ask the questions he just answered. If one of
+     * them was finished today, the review waits for the next day's drive, and the next lesson comes
+     * first. A review already begun goes on.
+     */
+    private fun reviewTooSoon(review: LearningUnit, resuming: Boolean): Boolean {
+        if (resuming) return false
+        val day = today.toString()
+        return review.covers.any { progress.completedOn[it] == day }
+    }
+
+    private fun reviewSteps(unit: LearningUnit): List<Step> {
+        val queue = mutableListOf<Step>()
         // Stopped in the middle on an earlier drive: skip what was already done.
         val fillIns = unit.fillIns.filter { !fillInDone(it) }
         val blocks = unit.covers.filter { !reviewBlockDone(unit, it) }
         val resuming = fillIns.size < unit.fillIns.size || blocks.size < unit.covers.size
+        if (reviewTooSoon(unit, resuming)) {
+            return listOf(
+                Step.Say(
+                    "את ה${unitName(unit.id)} נעשה בנסיעה של מחר, כשהחומר כבר לא טרי, כך שהחזרה באמת תבדוק מה נשאר. ממשיכים.",
+                    unit.id, label = "חזרה מחר",
+                ),
+            )
+        }
         if (resuming) {
             queue += Step.Say(
                 "ממשיכים את ה${unitName(unit.id)}, מאיפה שעצרנו בפעם הקודמת.",
@@ -498,7 +525,7 @@ class LessonEngine(
             )
         } else {
             queue += Step.Say("${unitName(unit.id)}.", unit.id, label = "פתיחה")
-            unit.explanations.main.indices.forEach { addSegment(unit, it) }
+            unit.explanations.main.indices.forEach { i -> queue += segmentWithCheck(unit, i) }
         }
         if (fillIns.isNotEmpty()) {
             queue += Step.Say(
@@ -508,7 +535,7 @@ class LessonEngine(
             fillIns.forEach { ref ->
                 val source = unitById[ref.unit] ?: return@forEach
                 val index = source.explanations.main.indexOfFirst { it.id == ref.segment }
-                if (index >= 0) addSegment(source, index)
+                if (index >= 0) queue += segmentWithCheck(source, index)
             }
         }
         blocks.forEach {
@@ -518,10 +545,12 @@ class LessonEngine(
         queue += Step.Plan(unit.id, Step.Plan.Kind.REVIEW_SUMMARY)
         if (unit.recap.isNotBlank()) queue += Step.Say(unit.recap, unit.id, label = "סיכום")
         queue += Step.UnitDone(unit.id)
+        return queue
     }
 
     private fun expand(plan: Step.Plan): List<Step> = when (plan.kind) {
         Step.Plan.Kind.WARM_UP -> warmUp(plan.unitId)
+        Step.Plan.Kind.REVIEW -> unitById[plan.unitId]?.let { reviewSteps(it) }.orEmpty()
         Step.Plan.Kind.REVIEW_BLOCK -> reviewBlock(plan.unitId, plan.covered)
         Step.Plan.Kind.FEEDBACK_HEARD -> {
             progress = progress.copy(heardFeedback = progress.heardFeedback + plan.covered.orEmpty())
@@ -562,7 +591,7 @@ class LessonEngine(
             val q = pickReviewQuestion(source, concept) ?: return@forEach
             reviewedThisDrive += concept
             if (isWeak(concept)) reminderFor(source)?.let { steps += Step.Say(it, source.id, label = "תזכורת") }
-            steps += ask(source.id, q, repeatOk = true)
+            steps += ask(source.id, q)
         }
         return if (steps.size > 1) steps else emptyList()
     }
@@ -579,8 +608,8 @@ class LessonEngine(
             .filter { !it.isExplain && !it.isCheck }
             .sortedWith(compareByDescending<Question> { timesWrong(covered.id, it) }.thenBy { timesRight(covered.id, it) })
             .take(REVIEW_MAIN_QUESTIONS)
-        chosen.shuffled(random).forEach { steps += ask(covered.id, it, repeatOk = true) }
-        covered.questions.filter { it.isExplain }.shuffled(random).firstOrNull()?.let { steps += ask(covered.id, it, repeatOk = true) }
+        chosen.shuffled(random).forEach { steps += ask(covered.id, it) }
+        covered.questions.filter { it.isExplain }.shuffled(random).firstOrNull()?.let { steps += ask(covered.id, it) }
         covered.concepts.forEach { reviewedThisDrive += it }
         return steps
     }
@@ -658,8 +687,8 @@ class LessonEngine(
         progress.attempts.count { it.unitId == unitId && it.questionId == q.id && !it.correct }
 
     /** A question step with the options in a fresh random order, so the right answer's position means nothing. */
-    private fun ask(unitId: String, q: Question, repeatOk: Boolean = false): Step.Ask =
-        Step.Ask(unitId, q, repeatOk, q.options.indices.shuffled(random))
+    private fun ask(unitId: String, q: Question, repeatOk: Boolean = false, retry: Boolean = false): Step.Ask =
+        Step.Ask(unitId, q, repeatOk, q.options.indices.shuffled(random), retry)
 
     /** Replays a finished unit from the start. */
     fun replayUnit(number: Int): Boolean {
@@ -693,6 +722,7 @@ class LessonEngine(
     private fun completeUnit(unitId: String) {
         progress = progress.copy(
             completedUnits = progress.completedUnits + unitId,
+            completedOn = progress.completedOn + (unitId to today.toString()),
             bookmark = progress.bookmark?.takeIf { it.unitId != unitId },
         )
         store.save(progress)
@@ -701,7 +731,7 @@ class LessonEngine(
         repeat(if (unitById[unitId]?.isReview == true) 6 else 2) {
             val (uid, q) = retryLater.removeFirstOrNull() ?: return@repeat
             if (retries.isEmpty()) retries += Step.Say("בוא נחזור לשאלה שהייתה קשה קודם.", uid, label = "חזרה")
-            retries += ask(uid, q, repeatOk = true)
+            retries += ask(uid, q, retry = true)
         }
         queue.addAll(0, retries)
     }
@@ -720,11 +750,34 @@ class LessonEngine(
         store.save(progress)
     }
 
+    /**
+     * Another question on the same idea after a wrong answer: one he hasn't answered right before,
+     * and not one that is coming up later anyway.
+     */
     private fun alternativeQuestion(unitId: String, q: Question): Question? {
         val unit = unitById[unitId] ?: return null
-        return (unit.questions + unit.reviewQuestions).firstOrNull {
-            it.id != q.id && it.concept == q.concept && !it.isExplain && !it.isCheck && key(unitId, it) !in asked
+        return (unit.questions + unit.reviewQuestions).firstOrNull { c ->
+            c.id != q.id && c.concept == q.concept && !c.isExplain && !c.isCheck &&
+                key(unitId, c) !in asked && timesRight(unitId, c) == 0
         }
+    }
+
+    /**
+     * A question already asked is not asked again: not twice on one drive (unless it's the retry of
+     * a wrong answer), and not again on the same day once answered right, or after two tries.
+     * Questions he chose to hear again (a check after replaying the part, a replayed unit) are fine.
+     */
+    private fun isRepeat(step: Step.Ask): Boolean {
+        if (step.repeatOk) return false
+        val q = step.question
+        val day = today.toString()
+        if (q.isExplain) {
+            return key(step.unitId, q) in asked ||
+                progress.explainAnswers.any { it.unitId == step.unitId && it.questionId == q.id && it.day == day }
+        }
+        val todays = progress.attempts.filter { it.unitId == step.unitId && it.questionId == q.id && it.day == day }
+        if (todays.any { it.correct && it.sure } || todays.size >= 2) return true
+        return key(step.unitId, q) in asked && !step.retry
     }
 
     private fun segmentSteps(unitId: String, segmentIds: List<String>): List<Step> {

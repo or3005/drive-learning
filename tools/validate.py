@@ -151,6 +151,10 @@ def check_course(course_dir, rep):
         "warmup": WARM_UP_MINUTES if course.get("practice", {}).get("warmUpQuestions", 3) > 0 else 0.5,
         "book": bool(course.get("book")),
         "practice": course.get("practice", {}),
+        # Units he already finished: their open questions don't come back, so the newer rules skip them.
+        "done": set(load_json(ROOT / "progress" / f"{course_dir.name}.json", {}).get("completedUnits", [])),
+        "compare": course.get("compareWith"),
+        "concepts": {c["id"]: c for c in course.get("concepts", [])},
     }
     total_minutes = 0.0
     for u in course.get("units", []):
@@ -226,6 +230,41 @@ def check_taught_before_used(where, unit, rep, ctx, main_ids_in_order):
     ctx["taught"] |= set(teaches)
 
 
+# An open question that asks two things: a second question word after a comma or "and".
+SECOND_QUESTION = re.compile(r"(^|[\s,])ו(מה|למה|איך|מתי|מי|איפה|במה|באיזה|אילו|כמה)(?=[\s,?.]|$)")
+
+
+def check_one_topic(where, unit, rep):
+    """He forgets the second half of a two-part open question while answering the first: one thing each."""
+    for q in unit.get("questions", []):
+        if q.get("level") != "explain":
+            continue
+        prompt = re.sub(r"^חלק [^.]*\.\s*", "", q.get("prompt", ""))
+        prompt = re.sub(r"^ספר במילים שלך:\s*", "", prompt)
+        if prompt.count("?") > 1 or SECOND_QUESTION.search(prompt):
+            rep.err(f"{where} {q.get('id')}", "an explain question asks one thing (one question, no 'and why/how...'); "
+                    "put the rest in the hint or the rubric: " + prompt[:80])
+
+
+def check_comparison(where, unit, rep, ctx):
+    """A course that compares with a platform he knows (Node.js with .NET) does it in every lesson."""
+    cmp = ctx["compare"]
+    terms = cmp.get("terms", [])
+    texts = [seg.get("text", "") for seg in unit.get("explanations", {}).get("main", [])]
+    if not any(t in text for text in texts for t in terms):
+        rep.err(where, f"compareWith: no segment says what is the same or different in {cmp.get('name')} ({', '.join(terms)})")
+    for c in unit.get("concepts", []):
+        if not ctx["concepts"].get(c, {}).get("dotnetBridge"):
+            rep.err(where, f"compareWith: concept {c} needs a dotnetBridge (the closest {cmp.get('name')} idea, or how it differs)")
+
+
+def load_json(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
 BOOK_NAMES = ("הנסיך", "הדיונים")
 
 
@@ -252,6 +291,10 @@ def check_unit(path, listed, rep, ctx):
     if sorted(unit.get("concepts", [])) != sorted(listed.get("concepts", [])):
         rep.err(where, "concepts differ from course.json")
     is_review = unit.get("type") == "review"
+    if unit.get("id") not in ctx.get("done", set()):
+        check_one_topic(where, unit, rep)
+        if ctx.get("compare") and not is_review and unit.get("format", 1) >= 3:
+            check_comparison(where, unit, rep, ctx)
     strict = unit.get("format", 1) >= 2
     unit_concepts = set(unit.get("concepts", []))
     if ctx.get("book") and not is_review:

@@ -95,6 +95,7 @@ class LessonMediaService : MediaLibraryService() {
         )
         ListenContext.EXPLAIN -> listOf(
             Button(VOICE, "דבר עכשיו", R.drawable.ic_mic),
+            Button(REPEAT_QUESTION, "חזור על השאלה", R.drawable.ic_replay),
             Button(HINT, "רמז", R.drawable.ic_bulb),
         )
         else -> if (s.mode == Mode.IDLE || s.mode == Mode.FINISHED) {
@@ -136,6 +137,8 @@ class LessonMediaService : MediaLibraryService() {
             controller: MediaSession.ControllerInfo,
         ): MediaSession.ConnectionResult {
             val base = super.onConnect(session, controller)
+            // Shows in the progress file whether Android Auto actually reached the app on a drive.
+            if (controller.packageName != packageName) learning.noteDiagnostic("car: connected ${controller.packageName}")
             val commands = base.availableSessionCommands.buildUpon()
             ALL_ACTIONS.forEach { commands.add(SessionCommand(it, Bundle.EMPTY)) }
             return MediaSession.ConnectionResult.accept(commands.build(), base.availablePlayerCommands)

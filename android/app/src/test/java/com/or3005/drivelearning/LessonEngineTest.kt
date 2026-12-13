@@ -173,7 +173,7 @@ class LessonEngineTest {
         while (step !is Step.End && step.unitId == "u01-backend-role" && guard++ < 200) {
             when (step) {
                 is Step.Ask -> {
-                    seen += step.question.id + if (step.repeatOk) "*" else ""
+                    seen += step.question.id + if (step.repeatOk || step.retry) "*" else ""
                     if (step.question.isExplain) engine.explain("השרת הוא הצד שהמשתמש לא שולט בו")
                     else engine.answer(step.saidWrong())
                 }
@@ -399,7 +399,8 @@ class LessonEngineTest {
             if (!file.exists()) continue
             val state = com.or3005.drivelearning.engine.FileProgressStore(file).load()
             val next = lessons.firstOrNull { it.id !in state.completedUnits } ?: continue
-            val engine = LessonEngine(lessons, MemoryProgressStore(state), LocalDate.now(), random = Random(1), practice = course.practice)
+            // As the next day's drive: a review of lessons finished today waits for tomorrow.
+            val engine = LessonEngine(lessons, MemoryProgressStore(state), LocalDate.now().plusDays(1), random = Random(1), practice = course.practice)
             engine.start()
             val seen = engine.answerRightUntil { (it as? Step.Say)?.label in setOf("פתיחה", "המשך") }
             val opening = engine.current as? Step.Say
@@ -458,5 +459,47 @@ class LessonEngineTest {
         assertFalse(Scheduler.isMastered(listOf(a("d1", "recognize"), a("d1", "why"), a("d1", "apply")), "c"))
         assertFalse(Scheduler.isMastered(listOf(a("d1", "recognize"), a("d2", "why"), a("d2", "why")), "c"))
         assertTrue(Scheduler.isMastered(listOf(a("d1", "recognize"), a("d2", "why"), a("d2", "apply")), "c"))
+    }
+
+    /** What happened on 2026-12-13: the review of units 7 to 9 came right after unit 9, with the same questions. */
+    @Test
+    fun aReviewWaitsForTheNextDayAndNoQuestionIsAskedThreeTimesInADay() {
+        val all = units()
+        val review = all.first { it.isReview && it.covers.isNotEmpty() }
+        val beforeReview = all.takeWhile { it.id != review.id }.map { it.id }
+        val lastCovered = review.covers.last()
+        val done = beforeReview.filter { it != lastCovered }.toSet()
+        val store = MemoryProgressStore(ProgressState(completedUnits = done, schedulerVersion = Scheduler.VERSION))
+        val engine = LessonEngine(all, store, today, random = Random(4))
+        engine.start()
+        // Finish the last covered lesson, answering every question wrong once, then on to the next lesson.
+        val wrongOnce = mutableSetOf<String>()
+        var guard = 0
+        val seen = mutableListOf<Step>()
+        val nextLesson = all.drop(all.indexOf(review) + 1).first { !it.isReview }
+        while (engine.current.unitId != nextLesson.id && engine.current !is Step.End && guard++ < 800) {
+            val step = engine.current
+            seen += step
+            when (step) {
+                is Step.Ask -> if (step.question.isExplain) engine.explain("תשובה") else {
+                    val k = step.unitId + "/" + step.question.id
+                    engine.answer(if (wrongOnce.add(k)) step.saidWrong() else step.saidCorrect())
+                }
+                is Step.AskConfidence -> engine.confidence(true)
+                is Step.AskReplay -> engine.replayAnswer(false)
+                else -> engine.advance()
+            }
+        }
+        assertTrue(lastCovered in store.load().completedUnits)
+        assertFalse("the review waits for tomorrow", review.id in store.load().completedUnits)
+        assertTrue(seen.filterIsInstance<Step.Say>().any { it.unitId == review.id && it.label == "חזרה מחר" })
+        val counts = store.load().attempts.groupingBy { it.unitId + "/" + it.questionId }.eachCount()
+        assertTrue("at most twice a day: $counts", counts.values.all { it <= 2 })
+
+        // The next day the review comes first.
+        val tomorrow = LessonEngine(all, store, today.plusDays(1), random = Random(4))
+        tomorrow.start()
+        tomorrow.answerRightUntil { (it as? Step.Say)?.label == "פתיחה" }
+        assertEquals(review.id, tomorrow.current.unitId)
     }
 }

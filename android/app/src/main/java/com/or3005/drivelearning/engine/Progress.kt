@@ -68,6 +68,8 @@ data class ProgressState(
     val liveAnswers: List<LiveAnswer> = emptyList(),
     /** Where the lesson in progress was last heard, so the next drive continues from that sentence. */
     val bookmark: Bookmark? = null,
+    /** The day each unit was finished, so a review doesn't come on the same day as its lessons. */
+    val completedOn: Map<String, String> = emptyMap(),
 )
 
 /** [part] is a main segment's id, or "retell"; [sentence] is the next sentence to say in it. */

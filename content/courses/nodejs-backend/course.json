@@ -162,7 +162,8 @@
       "summary": "למה Promise שהסתיים רץ לפני setTimeout של אפס, ומה זה אומר על סדר הביצוע",
       "prerequisites": [
         "event-loop"
-      ]
+      ],
+      "dotnetBridge": "ב-C#, await על Task שכבר הסתיים ממשיך מיד באותו Thread; ב-Node ההמשך תמיד נכנס לתור ה-Microtasks ורץ רק אחרי הקוד הנוכחי"
     },
     {
       "id": "loop-phases",
@@ -172,7 +173,8 @@
       "prerequisites": [
         "microtasks",
         "loop-in-practice"
-      ]
+      ],
+      "dotnetBridge": "ל-ASP.NET אין לולאה אחת עם שלבים: כל בקשה רצה על Thread מה-Pool, ו-Task.Yield מחזיר את ההמשך ל-Pool; ב-Node אותו תפקיד ממלא setImmediate"
     },
     {
       "id": "blocking-cpu",
@@ -1009,5 +1011,17 @@
     "warmUpQuestions": 1,
     "reviewQuestions": 3
   },
-  "minutesPerUnit": 28
+  "minutesPerUnit": 28,
+  "compareWith": {
+    "name": ".NET",
+    "terms": [
+      ".NET",
+      "ASP.NET",
+      "C#",
+      "EF Core",
+      "Entity Framework",
+      "Kestrel",
+      "IIS"
+    ]
+  }
 }

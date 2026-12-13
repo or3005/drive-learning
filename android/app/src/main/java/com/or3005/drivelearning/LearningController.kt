@@ -5,6 +5,7 @@ import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.AudioPlaybackConfiguration
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
@@ -124,9 +125,13 @@ class LearningController(private val app: Application) {
      * back, which resumes and listens again, in a loop.
      */
     private var listening = false
+    /** What the recognizer is listening for right now, to listen again after Waze finishes. */
+    private var listeningFor: ListenContext? = null
 
     /** A long explain-back answer is collected over several recognizer sessions. */
     private val explainBuffer = StringBuilder()
+    /** The explain question the buffer belongs to: hearing it again keeps what was already said. */
+    private var explainFor: String? = null
     private var explainRounds = 0
     private var explainErrors = 0
     private var explainSilences = 0
@@ -135,6 +140,11 @@ class LearningController(private val app: Application) {
 
     // Audio focus: pause while Waze or a phone call talks, continue when it's done.
     private val audioManager = app.getSystemService(AudioManager::class.java)
+    /** Whether this app holds audio focus. The speech recognizer can take it for good, so it is asked for again before speaking. */
+    private var hasFocus = false
+    /** A navigation prompt, a call or the assistant is playing now (seen directly, not only through focus). */
+    private var otherVoice = false
+    private var otherVoiceSince = 0L
     private var pausedByInterruption = false
     private var listeningWhenInterrupted: ListenContext? = null
     private val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
@@ -150,7 +160,38 @@ class LearningController(private val app: Application) {
         .setOnAudioFocusChangeListener { change -> main.post { onFocusChange(change) } }
         .build()
 
+    /**
+     * Sees Waze and phone calls even when audio focus doesn't tell: after the speech recognizer has
+     * taken focus, this app no longer hears about Waze, and Waze was heard as the learner's answer.
+     */
+    private val playbackWatcher = object : AudioManager.AudioPlaybackCallback() {
+        override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>) {
+            val talking = configs.any { runCatching { it.audioAttributes.usage }.getOrNull() in INTERRUPTING_USAGES }
+            main.post { onOtherVoice(talking) }
+        }
+    }
+
+    private val resumeAfterOtherVoice = Runnable { resumeAfterInterruption() }
+
+    /** A player stuck "playing" (a silent navigation stream) must not hold the lesson forever. */
+    private val otherVoiceTimeout = Runnable {
+        if (otherVoice) {
+            otherVoice = false
+            noteDiagnostic("audio: a navigation or call stream stayed on for ${OTHER_VOICE_MAX_MS / 1000}s; continuing")
+            resumeAfterInterruption()
+        }
+    }
+
+    /** Diagnostics from before a drive starts (the car connecting), written when the engine exists. */
+    private val pendingNotes = mutableListOf<String>()
+
+    fun noteDiagnostic(text: String) {
+        val e = engine
+        if (e != null) e.logDiagnostic(text) else synchronized(pendingNotes) { pendingNotes += text; if (pendingNotes.size > 10) pendingNotes.removeAt(0) }
+    }
+
     init {
+        runCatching { audioManager?.registerAudioPlaybackCallback(playbackWatcher, main) }
         applyPronunciation()
         val englishVoice = prefs.getBoolean(KEY_ENGLISH_VOICE, true)
         speaker.englishVoiceForTerms = englishVoice
@@ -201,13 +242,16 @@ class LearningController(private val app: Application) {
         }
         val e = LessonEngine(loaded.units, store, LocalDate.now(), feedback = loaded.feedback, practice = loaded.course.practice)
         engine = e
+        synchronized(pendingNotes) { pendingNotes.forEach { e.logDiagnostic(it) }; pendingNotes.clear() }
         requestFocus()
         startService()
         e.start()
         run()
     }
 
-    fun pause() {
+    fun pause() = pause(upload = true)
+
+    private fun pause(upload: Boolean) {
         if (engine == null) return
         interrupt()
         resumeTarget = engine?.current as? Step.Say
@@ -215,7 +259,7 @@ class LearningController(private val app: Application) {
         engine?.bookmark(sentence)
         pausedAt = System.currentTimeMillis()
         _state.update { it.copy(mode = Mode.PAUSED, awaiting = null) }
-        uploadNow()
+        if (upload) uploadNow() // not for a Waze prompt: the drive goes on in a few seconds
     }
 
     fun resume() {
@@ -580,6 +624,17 @@ class LearningController(private val app: Application) {
     private fun run() {
         val e = engine ?: return
         refreshCounts()
+        val step0 = e.current
+        if (step0 is Step.Say || step0 is Step.Ask || step0 is Step.AskConfidence || step0 is Step.AskReplay) {
+            if (otherVoice) {
+                // Waze is talking: wait, and start this step when it's done.
+                pausedByInterruption = true
+                listeningWhenInterrupted = null
+                _state.update { it.copy(mode = Mode.PAUSED, awaiting = null) }
+                return
+            }
+            ensureFocus()
+        }
         when (val step = e.current) {
             is Step.Say -> {
                 val from = if (resumeTarget === step) resumeSentence else step.startAt
@@ -599,13 +654,17 @@ class LearningController(private val app: Application) {
                 show(step, Mode.SPEAKING)
                 val q = step.question
                 transientRetried = false
-                if (q.isExplain) {
+                if (q.isExplain && explainFor != "${step.unitId}/${q.id}") {
                     explainBuffer.clear()
                     explainRounds = 0
                     explainErrors = 0
                     explainSilences = 0
+                    explainFor = "${step.unitId}/${q.id}"
                 }
-                val text = if (q.isExplain) {
+                val text = if (q.isExplain && explainBuffer.isNotEmpty()) {
+                    // Asked to hear the question again in the middle of the answer.
+                    "${q.prompt} מה שאמרת עד עכשיו נשמר. המשך מאיפה שעצרת, וכשתסיים, תגיד סיימתי."
+                } else if (q.isExplain) {
                     "${q.prompt} אחרי הצפצוף, דבר בחופשיות, גם עם הפסקות. כשתסיים, תגיד סיימתי."
                 } else {
                     buildString {
@@ -645,7 +704,14 @@ class LearningController(private val app: Application) {
     }
 
     private fun listen(ctx: ListenContext, beep: Boolean = true) {
+        if (otherVoice) {
+            pausedByInterruption = true
+            listeningWhenInterrupted = ctx
+            _state.update { it.copy(mode = Mode.WAITING, awaiting = ctx.takeIf { c -> c != ListenContext.COMMAND } ?: it.awaiting) }
+            return
+        }
         listening = true
+        listeningFor = ctx
         _state.update { it.copy(mode = Mode.LISTENING, awaiting = ctx.takeIf { c -> c != ListenContext.COMMAND } ?: it.awaiting) }
         if (beep) Beeper.listen()
         // Give the beep a moment so it isn't recorded as speech.
@@ -678,11 +744,13 @@ class LearningController(private val app: Application) {
      */
     private fun heardExplain(e: LessonEngine, results: List<String>, error: Int?) {
         val text = results.firstOrNull().orEmpty().trim()
-        if (explainBuffer.isEmpty() && text.isNotEmpty()) {
-            // A navigation command instead of an answer, like רמז or תחזור על השאלה.
+        if (text.isNotEmpty()) {
+            // A navigation command instead of an answer, like רמז or תחזור על השאלה. Hearing the
+            // question again, or a hint, works in the middle of an answer too: what was said is kept.
             val cmd = CommandParser.parse(text, ListenContext.EXPLAIN)
-            if (cmd != null && cmd !is Command.Explain) {
-                onCommand(cmd)
+            val navigation = cmd != null && cmd !is Command.Explain
+            if (navigation && (explainBuffer.isEmpty() || cmd is Command.RepeatQuestion || cmd is Command.Hint)) {
+                onCommand(cmd!!)
                 return
             }
         }
@@ -701,6 +769,7 @@ class LearningController(private val app: Application) {
         if (done != null || silence || problem || gaveUp || explainRounds >= MAX_EXPLAIN_ROUNDS) {
             val transcript = explainBuffer.toString().trim()
             explainBuffer.clear()
+            explainFor = null
             explainRounds = 0
             explainErrors = 0
             explainSilences = 0
@@ -828,6 +897,7 @@ class LearningController(private val app: Application) {
     private fun interrupt() {
         speaker.stop()
         listening = false
+        listeningFor = null
         listener.cancel()
     }
 
@@ -928,22 +998,30 @@ class LearningController(private val app: Application) {
 
     private fun requestFocus() {
         pausedByInterruption = false
-        audioManager?.requestAudioFocus(focusRequest)
+        ensureFocus()
+    }
+
+    /** Asks for focus if this app lost it, for instance to the speech recognizer, so Waze is heard about again. */
+    private fun ensureFocus() {
+        if (hasFocus) return
+        hasFocus = audioManager?.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
     }
 
     private fun abandonFocus() {
         audioManager?.abandonAudioFocusRequest(focusRequest)
+        hasFocus = false
     }
 
     private fun onFocusChange(change: Int) {
-        if (listening) return // our own speech recognizer, not another app
+        hasFocus = change == AudioManager.AUDIOFOCUS_GAIN
+        if (listening) return // our own speech recognizer, not another app (Waze is caught by the playback watcher)
         val s = _state.value
         val active = s.mode == Mode.SPEAKING
         when (change) {
             // Waze prompts and phone calls: pause now, continue when they finish.
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> if (active) {
                 listeningWhenInterrupted = null
-                pause()
+                pause(upload = false)
                 pausedByInterruption = true
             }
             // Another app started playing: pause and stay paused.
@@ -951,16 +1029,57 @@ class LearningController(private val app: Application) {
                 pause()
                 pausedByInterruption = false
             }
-            AudioManager.AUDIOFOCUS_GAIN -> if (pausedByInterruption) {
-                pausedByInterruption = false
-                val ctx = listeningWhenInterrupted
+            AudioManager.AUDIOFOCUS_GAIN -> resumeAfterInterruption()
+        }
+    }
+
+    /** Waze, a call or the assistant started or stopped playing. */
+    private fun onOtherVoice(talking: Boolean) {
+        if (talking == otherVoice) return
+        otherVoice = talking
+        main.removeCallbacks(resumeAfterOtherVoice)
+        main.removeCallbacks(otherVoiceTimeout)
+        if (!talking) {
+            // Waze often plays two short clips in a row: wait a moment before talking again.
+            main.postDelayed(resumeAfterOtherVoice, OTHER_VOICE_GAP_MS)
+            return
+        }
+        otherVoiceSince = System.currentTimeMillis()
+        main.postDelayed(otherVoiceTimeout, OTHER_VOICE_MAX_MS)
+        val s = _state.value
+        when {
+            s.mode == Mode.SPEAKING -> {
                 listeningWhenInterrupted = null
-                if (ctx != null && ctx != ListenContext.COMMAND && engine?.let { contextFor(it.current) } == ctx) {
-                    listen(ctx)
-                } else {
-                    resume()
-                }
+                pause(upload = false)
+                pausedByInterruption = true
+                noteDiagnostic("audio: paused for navigation or a call while speaking")
             }
+            listening -> {
+                // Waze would be written down as the answer: stop, and listen again when it's done.
+                // Whatever was said before it, in earlier rounds of an explain answer, is kept.
+                val ctx = listeningFor
+                listener.cancel()
+                listening = false
+                listeningFor = null
+                pausedByInterruption = true
+                listeningWhenInterrupted = ctx
+                _state.update { it.copy(mode = Mode.WAITING) }
+                noteDiagnostic("audio: stopped listening ($ctx) for navigation or a call")
+            }
+        }
+    }
+
+    private fun resumeAfterInterruption() {
+        if (!pausedByInterruption || otherVoice) return
+        pausedByInterruption = false
+        val ctx = listeningWhenInterrupted
+        listeningWhenInterrupted = null
+        if (ctx != null && ctx != ListenContext.COMMAND && engine?.let { contextFor(it.current) } == ctx) {
+            ensureFocus()
+            listen(ctx)
+        } else {
+            if (ctx == ListenContext.COMMAND) (engine?.current as? Step.Say)?.let { resumeAt(it, resumeSentence) }
+            resume()
         }
     }
 
@@ -980,6 +1099,15 @@ class LearningController(private val app: Application) {
         private const val AUDIO_AHEAD = 3
         private const val CONTENT_REFRESH_MS = 3 * 60 * 60 * 1000L
         private const val LONG_PAUSE_MS = 60 * 60 * 1000L
+        private const val OTHER_VOICE_GAP_MS = 900L
+        private const val OTHER_VOICE_MAX_MS = 45_000L
+        /** Sounds that the lesson stops for: navigation prompts, calls, the assistant. */
+        private val INTERRUPTING_USAGES = setOf(
+            AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE,
+            AudioAttributes.USAGE_VOICE_COMMUNICATION,
+            AudioAttributes.USAGE_NOTIFICATION_RINGTONE,
+            AudioAttributes.USAGE_ASSISTANT,
+        )
         private const val MAX_EXPLAIN_ROUNDS = 12
         private const val MAX_TRANSIENT_RETRIES = 3
         /** Recognizer errors that usually pass on a second try: network hiccups, busy or disconnected service. */

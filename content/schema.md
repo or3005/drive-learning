@@ -14,7 +14,12 @@ Gemini (post-drive) can generate more of it. `tools/validate.py` enforces everyt
 - **The learner is a junior developer.** Define every technical term the first time it appears in
   the unit, in one plain sentence, and add it to the unit's `terms`. Prefer a concrete example or
   an everyday analogy over an abstract statement. One main idea per segment.
-- **Bridge from .NET where it helps.** The learner works daily with ASP.NET and React/TypeScript.
+- **Bridge from .NET, always.** The learner works daily with ASP.NET and React/TypeScript, and asked
+  (December 2026) that whenever a Node.js lesson teaches something that exists in .NET, or works
+  differently there, the lesson says so: what is the same, what is different, and the trap for someone
+  coming from C#. Say it in the segment that teaches the idea, in a sentence or two, not in a separate
+  appendix. A course with `compareWith` in `course.json` (the Node.js course: `.NET`) must do this in
+  every lesson, and every concept it teaches needs a `dotnetBridge`; the validator checks both.
 - No ASCII double quotes inside strings (use ״ or rephrase) to keep the JSON hand-editable.
 - **Pronunciation.** Write English terms in English (Body, Token), never in Hebrew letters, so the
   English voice reads them. Hebrew words that a voice may read with the wrong vowels (לפרק, מורכב,
@@ -211,6 +216,13 @@ replays, wrong answers). New units set `"format": 3`, and the validator enforces
   optional, the checks already do that), **and exactly 3 short explain parts**. Each explain part asks
   for one idea that can be said in two or three sentences. A course's `practice.endChoiceQuestions` and `practice.explainParts`
   change these counts.
+- **An explain question asks one thing.** One question, never two joined by a comma or "and" (no
+  "explain X, and why Y"): while driving, he answers the first half and forgets the second. When an
+  idea has two sides, ask the one whose answer brings out the other (ask "why does a finished Promise
+  run before setTimeout of zero?" rather than "what is the difference between microtasks and
+  macrotasks, and why..."), and put the rest in the `hint` and the `rubric`. The validator rejects a
+  second question word joined with ו (ולמה, ומה, ואיך...) or a second question mark. Units he has
+  already finished are skipped, since their explain questions don't come back.
 - **`retell`** of at most 230 words, **`reminder`**, at least 3 **`reviewQuestions`**, `simple` and `deep`.
 - **Estimated total at most 27 minutes** (the validator warns above 27 and fails above 31).
 - Worked examples still matter, but one good example told well beats two rushed ones.
@@ -254,6 +266,11 @@ The app plays the intro, the fill-in segments with their checks, then for each c
 `reminder`, three review questions, two of its questions (the ones answered wrong first), and one
 explain part. It ends with a summary of what is solid and what to strengthen; wrong answers send
 those concepts back to box 0, so they return on the next drives with a reminder first.
+
+A review never comes on the day one of its lessons was finished: it waits for the next day's drive,
+and the next lesson comes first. On any day, a question answered right (and sure) is not asked again,
+and no question is asked more than twice; an explain question answered that day is not asked again.
+So a review needs enough `reviewQuestions` of its own on each covered lesson, not only its end questions.
 
 ### Warm-up before a lesson
 

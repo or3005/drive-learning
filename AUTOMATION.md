@@ -58,6 +58,11 @@ Android code.
    If you can't tell which word it was, add the likeliest one or two. Then add the line to
    `pronunciationSeen` (keep the last 60). The course is recorded again after the push.
 
+2b. **Signs from the drive.** In `diagnostics`, a line starting `car: connected` means Android Auto
+   reached the app on that drive; `audio: paused for navigation` and `audio: stopped listening` mean
+   the lesson stopped for Waze or a call. If a drive has answers but no `car: connected` line, the app
+   was probably hidden in Android Auto (its Unknown sources setting): say so in the run summary.
+
 3. **Mistakes that keep coming back.** If the same misconception appears in 2 or more wrong attempts,
    the remedial didn't land: rewrite that misconception's `remedial` with a concrete image or example
    (keep it about one minute). Small, focused edits only.
