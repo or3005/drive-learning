@@ -1923,6 +1923,28 @@
             "sure": true,
             "day": "2026-12-13",
             "time": 1797144948825
+        },
+        {
+            "questionId": "r1",
+            "unitId": "u07-node-runtime",
+            "concept": "node-runtime",
+            "level": "recognize",
+            "choice": 1,
+            "correct": true,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797145200596
+        },
+        {
+            "questionId": "q3",
+            "unitId": "u07b-node-limits",
+            "concept": "node-limits",
+            "level": "apply",
+            "choice": 3,
+            "correct": false,
+            "sure": true,
+            "day": "2026-12-13",
+            "time": 1797145265612
         }
     ],
     "concepts": {
@@ -1969,8 +1991,7 @@
             "lastPromoted": "2026-12-13"
         },
         "node-limits": {
-            "box": 1,
-            "nextReview": "2026-12-14",
+            "nextReview": "2026-12-13",
             "mastered": true,
             "lastPromoted": "2026-12-13"
         },
@@ -1991,7 +2012,8 @@
         "r2-review-http",
         "u07-node-runtime",
         "u07b-node-limits",
-        "u08-event-loop"
+        "u08-event-loop",
+        "r3-review-runtime"
     ],
     "explainAnswers": [
         {
@@ -2164,8 +2186,6 @@
         "2026-12-13: listen ANSWER: 'שלוש' -> Answer",
         "2026-12-13: listen YES_NO: 'לא' -> YesNo",
         "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
-        "2026-12-13: microphone: אין חיבור לרשת (קוד 2)",
-        "2026-12-13: listen ANSWER: nothing (code 2)",
         "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
         "2026-12-13: listen ANSWER: 'ארבע' -> Answer",
         "2026-12-13: listen YES_NO: 'לא' -> YesNo",
@@ -2213,7 +2233,11 @@
         "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
         "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
         "2026-12-13: listen ANSWER: 'אחד' -> Answer",
-        "2026-12-13: explain: 704 chars, ended by סיימתי"
+        "2026-12-13: explain: 704 chars, ended by סיימתי",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen ANSWER: 'שתיים' -> Answer",
+        "2026-12-13: listen YES_NO: 'לא' -> YesNo",
+        "2026-12-13: listen ANSWER: nothing (code 7)"
     ],
     "schedulerVersion": 2,
     "reviewBlocksDone": [
@@ -2222,7 +2246,8 @@
         "r2-review-http/u05-status-codes",
         "r2-review-http/u06-statelessness",
         "r3-review-runtime/u07-node-runtime",
-        "r3-review-runtime/u07b-node-limits"
+        "r3-review-runtime/u07b-node-limits",
+        "r3-review-runtime/u08-event-loop"
     ],
     "heardFeedback": [
         "fb-2026-11-05-u01-backend-role-q10",
@@ -2234,10 +2259,5 @@
         "fb-2026-11-29-u07-node-runtime-q5-1795934064556",
         "fb-2026-11-29-u07-node-runtime-q6-1795934168521",
         "fb-2026-11-29-u07-node-runtime-q7-1795934265631"
-    ],
-    "bookmark": {
-        "unitId": "r3-review-runtime",
-        "part": "s1",
-        "sentence": 4
-    }
+    ]
 }
